@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card Registration</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card-form {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .card-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .card-type {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-type label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .card-type input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-form">
+        <h2>Card Registration</h2>
+
+        <form id="cardForm">
+            <div class="form-group">
+                <label for="cardNumber">Card Number</label>
+                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                <div class="error" id="cardNumberError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="cardType">Card Type</label>
+                <div class="card-type">
+                    <label><input type="radio" name="cardType" value="visa" checked> Visa</label>
+                    <label><input type="radio" name="cardType" value="mastercard"> MasterCard</label>
+                </div>
+                <div class="error" id="cardTypeError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="cardHolder">Card Holder</label>
+                <input type="text" id="cardHolder" placeholder="John Doe">
+                <div class="error" id="cardHolderError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="expDate">Expiration Date</label>
+                <input type="text" id="expDate" placeholder="MM/YY" maxlength="5">
+                <div class="error" id="expDateError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="number" id="cvv" placeholder="123" maxlength="3">
+                <div class="error" id="cvvError"></div>
+            </div>
+
+            <button type="submit" class="btn">Register Card</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('cardForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            let isValid = true;
+
+            // Card Number
+            const cardNumber = document.getElementById('cardNumber').value.trim();
+            const cardNumberError = document.getElementById('cardNumberError');
+            if (cardNumber === '') {
+                cardNumberError.textContent = 'Card number is required.';
+                isValid = false;
+            } else if (!/^\d{4} \d{4} \d{4} \d{4}$/.test(cardNumber)) {
+                cardNumberError.textContent = 'Please enter a valid card number.';
+                isValid = false;
+            } else {
+                cardNumberError.textContent = '';
+            }
+
+            // Card Type
+            const cardType = document.querySelector('input[name="cardType"]:checked');
+            const cardTypeError = document.getElementById('cardTypeError');
+            if (!cardType) {
+                cardTypeError.textContent = 'Please select a card type.';
+                isValid = false;
+            } else {
+                cardTypeError.textContent = '';
+            }
+
+            // Card Holder
+            const cardHolder = document.getElementById('cardHolder').value.trim();
+            const cardHolderError = document.getElementById('cardHolderError');
+            if (cardHolder === '') {
+                cardHolderError.textContent = 'Card holder is required.';
+                isValid = false;
+            } else {
+                cardHolderError.textContent = '';
+            }
+
+            // Expiration Date
+            const expDate = document.getElementById('expDate').value.trim();
+            const expDateError = document.getElementById('expDateError');
+            if (expDate === '') {
+                expDateError.textContent = 'Expiration date is required.';
+                isValid = false;
+            } else if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expDate)) {
+                expDateError.textContent = 'Please enter a valid expiration date (MM/YY).';
+                isValid = false;
+            } else {
+                expDateError.textContent = '';
+            }
+
+            // CVV
+            const cvv = document.getElementById('cvv').value.trim();
+            const cvvError = document.getElementById('cvvError');
+            if (cvv === '') {
+                cvvError.textContent = 'CVV is required.';
+                isValid = false;
+            } else if (!/^\d{3}$/.test(cvv)) {
+                cvvError.textContent = 'Please enter a valid CVV (3 digits).';
+                isValid = false;
+            } else {
+                cvvError.textContent = '';
+            }
+
+            if (isValid) {
+                const cardData = {
+                    cardNumber: cardNumber,
+                    cardType: cardType.value,
+                    cardHolder: cardHolder,
+                    expDate: expDate,
+                    cvv: cvv
+                };
+
+                // Save data to localStorage
+                localStorage.setItem('registeredCard', JSON.stringify(cardData));
+
+                alert('Card registered successfully!');
+                document.getElementById('cardNumber').value = '';
+                document.getElementById('cardHolder').value = '';
+                document.getElementById('expDate').value = '';
+                document.getElementById('cv5v').value = '';
+                document.querySelector('input[name="cardType"][value="visa"]').checked = true;
+            }
+        });
+    </script>
+
+</body>
+</html>
